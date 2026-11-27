@@ -1,0 +1,22 @@
+{
+  "name": "techverse-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TECHVERSE - IT Company ERP Enterprise Monorepo",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "seed": "npm run seed --workspace=@techverse/api",
+    "bootstrap": "npm run bootstrap --workspace=@techverse/api",
+    "dev:api": "npm run dev --workspace=@techverse/api",
+    "dev:web": "npm run dev --workspace=@techverse/web",
+    "dev:mobile": "npm run dev --workspace=@techverse/mobile"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

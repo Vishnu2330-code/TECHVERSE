@@ -1,0 +1,210 @@
+import { RoleSlug } from '@techverse/contracts';
+
+export type RoleDomain = 'executive' | 'engineering' | 'finance' | 'people' | 'operations';
+
+export interface RoleTheme {
+  role: RoleSlug;
+  domain: RoleDomain;
+  title: string;
+  tagline: string;
+  primaryGlow: string; // rgba or hex for ambient light
+  secondaryGlow: string;
+  progressGradient: string; // CSS linear gradient for scroll progress
+  badgeClass: string;
+  borderHighlightClass: string;
+  accentTextClass: string;
+  iconBgClass: string;
+  particleType: 'gold' | 'matrix' | 'emerald' | 'rose' | 'sapphire';
+}
+
+export const ROLE_THEMES: Record<string, RoleTheme> = {
+  ceo: {
+    role: 'ceo',
+    domain: 'executive',
+    title: 'Executive Telemetry Suite',
+    tagline: 'High-stakes executive velocity & financial governance',
+    primaryGlow: 'rgba(245, 158, 11, 0.18)',
+    secondaryGlow: 'rgba(16, 185, 129, 0.15)',
+    progressGradient: 'linear-gradient(90deg, #10b981 0%, #34d399 25%, #f59e0b 75%, #fbbf24 100%)',
+    badgeClass: 'bg-amber-500/10 text-amber-300 border-amber-500/20',
+    borderHighlightClass: 'hover:border-amber-500/40',
+    accentTextClass: 'text-amber-400',
+    iconBgClass: 'bg-amber-500/10 text-amber-400',
+    particleType: 'gold',
+  },
+  admin: {
+    role: 'admin',
+    domain: 'executive',
+    title: 'Governance & Security Console',
+    tagline: 'Immutable audit logs, enterprise RBAC, and policy controls',
+    primaryGlow: 'rgba(99, 102, 241, 0.2)',
+    secondaryGlow: 'rgba(239, 68, 68, 0.12)',
+    progressGradient: 'linear-gradient(90deg, #6366f1 0%, #a855f7 40%, #ef4444 80%, #f43f5e 100%)',
+    badgeClass: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20',
+    borderHighlightClass: 'hover:border-indigo-500/40',
+    accentTextClass: 'text-indigo-400',
+    iconBgClass: 'bg-indigo-500/10 text-indigo-400',
+    particleType: 'matrix',
+  },
+  developer: {
+    role: 'developer',
+    domain: 'engineering',
+    title: 'Cyber Developer Terminal',
+    tagline: 'Active sprint execution, telemetry logs & work delivery',
+    primaryGlow: 'rgba(6, 182, 212, 0.22)',
+    secondaryGlow: 'rgba(99, 102, 241, 0.18)',
+    progressGradient: 'linear-gradient(90deg, #06b6d4 0%, #3b82f6 35%, #6366f1 70%, #a855f7 100%)',
+    badgeClass: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/20',
+    borderHighlightClass: 'hover:border-cyan-500/40',
+    accentTextClass: 'text-cyan-400',
+    iconBgClass: 'bg-cyan-500/10 text-cyan-400',
+    particleType: 'matrix',
+  },
+  'team-lead': {
+    role: 'team-lead',
+    domain: 'engineering',
+    title: 'Engineering Squad Radar',
+    tagline: 'Sprint velocity tracking, PR reviews, and blocker clearance',
+    primaryGlow: 'rgba(139, 92, 246, 0.2)',
+    secondaryGlow: 'rgba(59, 130, 246, 0.16)',
+    progressGradient: 'linear-gradient(90deg, #8b5cf6 0%, #6366f1 40%, #38bdf8 100%)',
+    badgeClass: 'bg-purple-500/10 text-purple-300 border-purple-500/20',
+    borderHighlightClass: 'hover:border-purple-500/40',
+    accentTextClass: 'text-purple-400',
+    iconBgClass: 'bg-purple-500/10 text-purple-400',
+    particleType: 'matrix',
+  },
+  'project-manager': {
+    role: 'project-manager',
+    domain: 'engineering',
+    title: 'Project Delivery Matrix',
+    tagline: 'Milestone burn-down, client deliverables, and roadmap telemetry',
+    primaryGlow: 'rgba(56, 189, 248, 0.2)',
+    secondaryGlow: 'rgba(16, 185, 129, 0.14)',
+    progressGradient: 'linear-gradient(90deg, #0ea5e9 0%, #10b981 50%, #6366f1 100%)',
+    badgeClass: 'bg-sky-500/10 text-sky-300 border-sky-500/20',
+    borderHighlightClass: 'hover:border-sky-500/40',
+    accentTextClass: 'text-sky-400',
+    iconBgClass: 'bg-sky-500/10 text-sky-400',
+    particleType: 'matrix',
+  },
+  'finance-officer': {
+    role: 'finance-officer',
+    domain: 'finance',
+    title: 'Financial Ledger Command',
+    tagline: 'Accounts receivable, client invoicing & liquidity telemetry',
+    primaryGlow: 'rgba(16, 185, 129, 0.22)',
+    secondaryGlow: 'rgba(20, 184, 166, 0.18)',
+    progressGradient: 'linear-gradient(90deg, #059669 0%, #10b981 35%, #06b6d4 70%, #3b82f6 100%)',
+    badgeClass: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
+    borderHighlightClass: 'hover:border-emerald-500/40',
+    accentTextClass: 'text-emerald-400',
+    iconBgClass: 'bg-emerald-500/10 text-emerald-400',
+    particleType: 'emerald',
+  },
+  'payroll-officer': {
+    role: 'payroll-officer',
+    domain: 'finance',
+    title: 'Automated Payroll Engine',
+    tagline: 'Payroll periods, tax deduction schedules & payslip distribution',
+    primaryGlow: 'rgba(20, 184, 166, 0.22)',
+    secondaryGlow: 'rgba(16, 185, 129, 0.15)',
+    progressGradient: 'linear-gradient(90deg, #14b8a6 0%, #06b6d4 40%, #10b981 100%)',
+    badgeClass: 'bg-teal-500/10 text-teal-300 border-teal-500/20',
+    borderHighlightClass: 'hover:border-teal-500/40',
+    accentTextClass: 'text-teal-400',
+    iconBgClass: 'bg-teal-500/10 text-teal-400',
+    particleType: 'emerald',
+  },
+  hr: {
+    role: 'hr',
+    domain: 'people',
+    title: 'People Operations & Culture',
+    tagline: 'Employee lifecycle, onboarding journeys & attendance governance',
+    primaryGlow: 'rgba(244, 63, 94, 0.2)',
+    secondaryGlow: 'rgba(168, 85, 247, 0.16)',
+    progressGradient: 'linear-gradient(90deg, #f43f5e 0%, #ec4899 35%, #a855f7 70%, #6366f1 100%)',
+    badgeClass: 'bg-rose-500/10 text-rose-300 border-rose-500/20',
+    borderHighlightClass: 'hover:border-rose-500/40',
+    accentTextClass: 'text-rose-400',
+    iconBgClass: 'bg-rose-500/10 text-rose-400',
+    particleType: 'rose',
+  },
+  recruiter: {
+    role: 'recruiter',
+    domain: 'people',
+    title: 'Talent Acquisition Flow',
+    tagline: 'Candidate sourcing, interview scheduling & pipeline velocity',
+    primaryGlow: 'rgba(236, 72, 153, 0.2)',
+    secondaryGlow: 'rgba(245, 158, 11, 0.15)',
+    progressGradient: 'linear-gradient(90deg, #ec4899 0%, #f43f5e 40%, #f59e0b 100%)',
+    badgeClass: 'bg-pink-500/10 text-pink-300 border-pink-500/20',
+    borderHighlightClass: 'hover:border-pink-500/40',
+    accentTextClass: 'text-pink-400',
+    iconBgClass: 'bg-pink-500/10 text-pink-400',
+    particleType: 'rose',
+  },
+  candidate: {
+    role: 'candidate',
+    domain: 'people',
+    title: 'Candidate Opportunity Journey',
+    tagline: 'Application status, interview stages, and digital offer sign-off',
+    primaryGlow: 'rgba(168, 85, 247, 0.22)',
+    secondaryGlow: 'rgba(236, 72, 153, 0.16)',
+    progressGradient: 'linear-gradient(90deg, #a855f7 0%, #ec4899 50%, #10b981 100%)',
+    badgeClass: 'bg-purple-500/10 text-purple-300 border-purple-500/20',
+    borderHighlightClass: 'hover:border-purple-500/40',
+    accentTextClass: 'text-purple-400',
+    iconBgClass: 'bg-purple-500/10 text-purple-400',
+    particleType: 'rose',
+  },
+  employee: {
+    role: 'employee',
+    domain: 'operations',
+    title: 'My Employee Workspace',
+    tagline: 'Personal attendance records, leave allowances & payslips',
+    primaryGlow: 'rgba(59, 130, 246, 0.2)',
+    secondaryGlow: 'rgba(16, 185, 129, 0.14)',
+    progressGradient: 'linear-gradient(90deg, #3b82f6 0%, #60a5fa 40%, #10b981 100%)',
+    badgeClass: 'bg-blue-500/10 text-blue-300 border-blue-500/20',
+    borderHighlightClass: 'hover:border-blue-500/40',
+    accentTextClass: 'text-blue-400',
+    iconBgClass: 'bg-blue-500/10 text-blue-400',
+    particleType: 'sapphire',
+  },
+  'asset-manager': {
+    role: 'asset-manager',
+    domain: 'operations',
+    title: 'Hardware & IT Infrastructure',
+    tagline: 'Asset lifecycle, serial tracking & hardware allocation',
+    primaryGlow: 'rgba(245, 158, 11, 0.2)',
+    secondaryGlow: 'rgba(59, 130, 246, 0.16)',
+    progressGradient: 'linear-gradient(90deg, #f59e0b 0%, #0ea5e9 50%, #6366f1 100%)',
+    badgeClass: 'bg-amber-500/10 text-amber-300 border-amber-500/20',
+    borderHighlightClass: 'hover:border-amber-500/40',
+    accentTextClass: 'text-amber-400',
+    iconBgClass: 'bg-amber-500/10 text-amber-400',
+    particleType: 'gold',
+  },
+  client: {
+    role: 'client',
+    domain: 'operations',
+    title: 'Enterprise Client Portal',
+    tagline: 'SOW milestones, deliverables status, and invoice statements',
+    primaryGlow: 'rgba(99, 102, 241, 0.2)',
+    secondaryGlow: 'rgba(56, 189, 248, 0.16)',
+    progressGradient: 'linear-gradient(90deg, #6366f1 0%, #06b6d4 50%, #10b981 100%)',
+    badgeClass: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20',
+    borderHighlightClass: 'hover:border-indigo-500/40',
+    accentTextClass: 'text-indigo-400',
+    iconBgClass: 'bg-indigo-500/10 text-indigo-400',
+    particleType: 'sapphire',
+  },
+};
+
+export function getRoleTheme(role?: string): RoleTheme {
+  if (!role || !ROLE_THEMES[role]) {
+    return ROLE_THEMES.developer;
+  }
+  return ROLE_THEMES[role];
+}
